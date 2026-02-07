@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✈️ IndiGo Air - Premium Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <!-- FIXED HEADER -->
+  <header>
+    <div class="logo">✈️ IndiGo Air</div>
+    <div class="header-right">
+      <div id="liveTime" class="header-time"></div>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero search -->
+  <main class="hero">
+    <h1>Book Flights Across India</h1>
+    <form id="searchForm" class="search-form">
+      <div class="input-group">
+        <label>From</label>
+        <select id="origin" required>
+          <option value="">🛫 Departure</option>
+          <option value="BOM">Mumbai (BOM)</option>
+          <option value="DEL">Delhi (DEL)</option>
+          <option value="BLR">Bengaluru (BLR)</option>
+          <option value="HYD">Hyderabad (HYD)</option>
+          <option value="CCU">Kolkata (CCU)</option>
+          <option value="AMD">Ahmedabad (AMD)</option>
+        </select>
+      </div>
+      
+      <button type="button" class="swap-btn" aria-label="Swap cities">↔️</button>
+      
+      <div class="input-group">
+        <label>To</label>
+        <select id="dest" required>
+          <option value="">🛬 Arrival</option>
+          <option value="DEL">Delhi (DEL)</option>
+          <option value="BLR">Bengaluru (BLR)</option>
+          <option value="HYD">Hyderabad (HYD)</option>
+          <option value="BOM">Mumbai (BOM)</option>
+          <option value="CCU">Kolkata (CCU)</option>
+        </select>
+      </div>
+      
+      <div class="date-group">
+        <label>Depart</label>
+        <input type="date" id="departDate" required>
+      </div>
+      
+      <button type="submit" class="search-btn">
+        <span class="btn-text">🔍 Search Flights</span>
+        <div class="spinner" id="searchSpinner"></div>
+      </button>
+    </form>
+  </main>
+
+  <!-- Filters -->
+  <section id="filters" class="filters" style="display: none;">
+    <div class="filter-group">
+      <label>Price: <span id="priceRange">₹0 - ₹20,000</span></label>
+      <input type="range" id="priceSlider" min="1000" max="20000" value="15000">
+    </div>
+    <label class="filter-checkbox">
+      <input type="checkbox" id="nonStop"> Non-stop only
+    </label>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="results"></section>
+
+  <!-- FIXED PREMIUM MODAL -->
+  <div id="bookingModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <button class="close" id="modalClose" aria-label="Close booking modal">×</button>
+      
+      <h2 id="selectedFlightTitle" class="modal-title"></h2>
+      
+      <div id="flightDetails"></div>
+      
+      <!-- Passenger counter -->
+      <div class="passenger-section">
+        <label>Passengers</label>
+        <div class="passenger-counter">
+          <button type="button" id="paxMinus" aria-label="Decrease passengers">−</button>
+          <span id="paxCount">1</span>
+          <button type="button" id="paxPlus" aria-label="Increase passengers">+</button>
+          <span id="paxType">Adult × 1</span>
+        </div>
+      </div>
+      
+      <!-- Premium form -->
+      <form id="bookForm" class="premium-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-field">
+            <label>Phone (+91)</label>
+            <input type="tel" id="phone" placeholder="XXXXXXXXXX" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+        
+        <div class="price-display">
+          <div class="total-price">
+            <span>Total: ₹</span>
+            <strong id="finalPrice">4,734</strong>
+          </div>
+          <div class="price-breakdown">
+            <span id="pricePerPerson">₹4,734</span>/person × <span id="paxDisplay">1</span>
+          </div>
+        </div>
+        
+        <button type="submit" class="secure-btn">
+          ✨ Secure Premium Booking
+        </button>
+      </form>
+      
+      <div id="bookingStatus" class="booking-status" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- FIXED SUCCESS - CENTERED, HIDDEN BY DEFAULT -->
+  <div id="successAnim" class="success-anim" style="display: none;">
+    <div class="checkmark">✅</div>
+    <h2>Booking Confirmed!</h2>
+    <p id="bookingRef"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
